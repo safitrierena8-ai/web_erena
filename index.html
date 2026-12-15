@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Jurusan SMK — TKR, TITL & DKV</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 28px 16px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2.3fr 1fr;
+      gap: 24px;
+      padding: 24px 0 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .product-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .stock {
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .cart-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      position: sticky;
+      top: 16px;
+    }
+
+    .cart-panel h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 14px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 14px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Toko Karya Jurusan SMK</h1>
+      <p>
+        <strong>TKR</strong> (Hiasan Dinding dari Besi) ·
+        <strong>TITL</strong> (Mesin Pencacah Rumput) ·
+        <strong>DKV</strong> (Kaos Sablon DTF)
+      </p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section>
+      <div class="toolbar">
+        <button class="filter-btn active" onclick="filterJurusan('ALL', this)">Semua Produk</button>
+        <button class="filter-btn" onclick="filterJurusan('TKR', this)">TKR · Hiasan Dinding Besi</button>
+        <button class="filter-btn" onclick="filterJurusan('TITL', this)">TITL · Mesin Pencacah Rumput</button>
+        <button class="filter-btn" onclick="filterJurusan('DKV', this)">DKV · Kaos Sablon DTF</button>
+      </div>
+
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <aside class="cart-panel">
+      <h2>Keranjang Belanja</h2>
+      <div id="cartItems">
+        <p style="color:#64748b;font-size:14px;">Keranjang masih kosong.</p>
+      </div>
+
+      <div class="total-box">
+        <span>Total</span>
+        <span id="cartTotal">Rp0</span>
+      </div>
+
+      <form id="checkoutForm" onsubmit="handleCheckout(event)">
+        <label for="buyerName">Nama Pembeli</label>
+        <input id="buyerName" type="text" placeholder="Contoh: Raka Pratama" required />
+
+        <label for="buyerPhone">No. HP / WhatsApp</label>
+        <input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx" required />
+
+        <label for="buyerAddress">Alamat Pengiriman</label>
+        <textarea id="buyerAddress" rows="3" placeholder="Alamat lengkap tujuan" required></textarea>
+
+        <button type="submit" class="btn btn-success">Checkout Pesanan</button>
+      </form>
+
+      <div id="orderAlert" class="alert"></div>
+    </aside>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: 1,
+        jurusan: "TKR",
+        name: "Hiasan Dinding Besi Geometrik",
+        desc: "Kerajinan plat besi hasil pemotongan, pengelasan, dan cat anti-karat khas TKR.",
+        price: 165000,
+        stock: 15
+      },
+      {
+        id: 2,
+        jurusan: "TKR",
+        name: "Hiasan Dinding Besi Industrial",
+        desc: "Desain rangka besi hitam doff untuk dekorasi ruang tamu, kamar, atau kafe.",
+        price: 215000,
+        stock: 10
+      },
+      {
+        id: 3,
+        jurusan: "TITL",
+        name: "Mesin Pencacah Rumput Listrik 1.5 HP",
+        desc: "Mesin pencacah rumput pakan ternak dengan panel kelistrikan rakitan siswa TITL.",
+        price: 2850000,
+        stock: 6
+      },
+      {
+        id: 4,
+        jurusan: "TITL",
+        name: "Mesin Pencacah Rumput Serbaguna",
+        desc: "Pisau baja tajam dan sakelar proteksi arus lebih untuk rumput gajah & hijauan.",
+        price: 3450000,
+        stock: 4
+      },
+      {
+        id: 5,
+        jurusan: "DKV",
+        name: "Kaos Sablon DTF Edisi Kreatif",
+        desc: "Kaos katun combed 24s dengan sablon DTF warna tajam dan tahan cuci.",
+        price: 85000,
+        stock: 40
+      },
+      {
+        id: 6,
+        jurusan: "DKV",
+        name: "Kaos Sablon DTF Ilustrasi Custom",
+        desc: "Karya desain grafis siswa DKV, bahan adem dan nyaman dipakai sehari-hari.",
+        price: 95000,
+        stock: 30
+      }
+    ];
+
+    let activeFilter = "ALL";
+    let cart = [];
+
+    const formatRupiah = (amount) =>
+      new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(amount);
+
+    function filterJurusan(jurusan, btnElement) {
+      activeFilter = jurusan;
+      document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+      btnElement.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const filtered =
+        activeFilter === "ALL"
+          ? PRODUCTS
+          : PRODUCTS.filter((p) => p.jurusan === activeFilter);
+
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = filtered
+        .map(
+          (product) => `
+          <article class="product-card">
+            <div>
+              <span class="badge">${product.jurusan}</span>
+              <h3 class="product-title">${product.name}</h3>
+              <p class="product-desc">${product.desc}</p>
+            </div>
+            <div>
+              <div class="price-row">
+                <span class="price">${formatRupiah(product.price)}</span>
+                <span class="stock">Stok: ${product.stock}</span>
+              </div>
+              <button class="btn" onclick="addToCart(${product.id})">
+                + Tambah ke Keranjang
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find((p) => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === productId);
+      if (existing) {
+        if (existing.qty < product.stock) {
+          existing.qty += 1;
+        }
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function changeQty(productId, delta) {
+      const target = cart.find((item) => item.id === productId);
+      if (!target) return;
+
+      const nextQty = target.qty + delta;
+      if (nextQty <= 0) {
+        cart = cart.filter((item) => item.id !== productId);
+      } else if (nextQty <= target.stock) {
+        target.qty = nextQty;
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:#64748b;font-size:14px;">Keranjang masih kosong.</p>`;
+        totalEl.textContent = formatRupiah(0);
+        return;
+      }
+
+      container.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:600;">${item.name}</div>
+              <div style="font-size:12px;color:#475569;">
+                ${formatRupiah(item.price)} x ${item.qty}
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      totalEl.textContent = formatRupiah(total);
+    }
+
+    function handleCheckout(event) {
+      event.preventDefault();
+      const alertBox = document.getElementById("orderAlert");
+
+      if (cart.length === 0) {
+        alertBox.style.display = "block";
+        alertBox.style.background = "#fee2e2";
+        alertBox.style.color = "#991b1b";
+        alertBox.textContent = "Pilih minimal satu produk sebelum checkout.";
+        return;
+      }
+
+      const name = document.getElementById("buyerName").value.trim();
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      alertBox.style.display = "block";
+      alertBox.style.background = "#dcfce7";
+      alertBox.style.color = "#166534";
+      alertBox.textContent = `Pesanan atas nama ${name} (${formatRupiah(total)}) berhasil dicatat!`;
+
+      cart = [];
+      renderCart();
+      event.target.reset();
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
